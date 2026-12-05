@@ -1,35 +1,51 @@
-# 🌦️ Flutter Weather App
+# Weather App
 
-A modern weather app built with **Flutter** using **BLoC architecture**, which allows users to:
-- Search weather conditions by **country**, **city**, or **your current location**.
-- Automatically detect location using GPS.
-- View dynamic UI with **background color changes based on weather**.
-- Consume live data from a **public Weather API**.
+A Flutter weather app that uses the BLoC pattern (Cubit). Search the weather by city or country, or use your current location.
 
----
+## Features
 
-## 🔥 Features
+- Search weather by city or country
+- Use the device location (GPS) to get local weather
+- Background color changes with the weather condition
+- Loading skeletons and error messages from the API
 
-- 🌍 Search weather globally by city or country
-- 📍 Use device location to get local weather
-- ☀️ Dynamic background UI based on temperature/condition
-- ⚙️ BLoC pattern for clean architecture
-- 🌐 Uses the OpenWeatherMap API
+## Tech stack
 
----
+- Flutter and Dart
+- flutter_bloc (Cubit) for state management
+- Dio for HTTP requests to [WeatherAPI](https://www.weatherapi.com/) (`forecast.json`)
+- geolocator and geocoding for the current location
+- google_fonts, cached_network_image, skeletonizer, shimmer, connectivity_plus
 
-## 🛠️ Technologies
-
-- Flutter
-- BLoC
-- HTTP (API Integration)
-- Geolocator / Location
-- OpenWeatherMap API
-
----
-
-## 🚀 Getting Started
+## Getting started
 
 1. Clone the project:
    ```bash
    git clone https://github.com/hussienelmorsy/weather_app.git
+   cd weather_app
+   ```
+2. Install dependencies:
+   ```bash
+   flutter pub get
+   ```
+3. Get a free API key from [weatherapi.com](https://www.weatherapi.com/).
+4. Run the app and pass the key at build time. It is not stored in the code:
+   ```bash
+   flutter run --dart-define=WEATHER_API_KEY=your_key
+   ```
+
+Without the key the API returns an error and the app shows an error message.
+
+## Project structure
+
+```
+lib/
+  cubits/      GetWeatherCubit and its states
+  models/      WeatherModel
+  services/    WeatherService (Dio calls to WeatherAPI)
+  functions/   location helpers
+  screens/     app screens
+  widgets/     reusable UI
+  styles/      colors and text styles
+test/          model and state tests
+```
