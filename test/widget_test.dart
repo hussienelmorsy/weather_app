@@ -1,30 +1,70 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:weather_app/main.dart';
+import 'package:weather_app/cubits/get_weather_cubit/get_weather_states.dart';
+import 'package:weather_app/models/weather_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('WeatherModel.fromJson', () {
+    final json = {
+      'location': {
+        'name': 'Cairo',
+        'region': 'Al Qahirah',
+        'country': 'Egypt',
+      },
+      'current': {
+        'last_updated': '2025-01-15 12:30',
+        'condition': {
+          'text': 'Sunny',
+          'icon': '//cdn.weatherapi.com/weather/64x64/day/113.png',
+        },
+      },
+      'forecast': {
+        'forecastday': [
+          {
+            'day': {
+              'avgtemp_c': 21.5,
+              'maxtemp_c': 26.0,
+              'mintemp_c': 16.0,
+            },
+          },
+        ],
+      },
+    };
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('reads the location, condition and temperatures', () {
+      final model = WeatherModel.fromJson(json);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      expect(model.cityName, 'Cairo');
+      expect(model.region, 'Al Qahirah');
+      expect(model.country, 'Egypt');
+      expect(model.weatherCondition, 'Sunny');
+      expect(model.image, '//cdn.weatherapi.com/weather/64x64/day/113.png');
+      expect(model.temp, 21.5);
+      expect(model.maxTemp, 26.0);
+      expect(model.minTemp, 16.0);
+      expect(model.date, DateTime.parse('2025-01-15 12:30'));
+    });
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  group('WeatherModelError.fromJson', () {
+    test('reads the API error message', () {
+      final error = WeatherModelError.fromJson({
+        'error': {'message': 'No matching location found.'},
+      });
+
+      expect(error.message, 'No matching location found.');
+    });
+  });
+
+  group('weather states', () {
+    test('failure state keeps the error it was given', () {
+      final error = WeatherModelError(message: 'Oops');
+      final state = WeatherFailureState(error);
+
+      expect(state.weatherModelError.message, 'Oops');
+    });
+
+    test('initial state is a GetWeatherState', () {
+      expect(WeatherInitialState(), isA<GetWeatherState>());
+    });
   });
 }
