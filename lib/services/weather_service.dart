@@ -4,7 +4,9 @@ import 'package:weather_app/models/weather_model.dart';
 
 class WeatherService {
   final Dio dio;
-  final String key = 'd0df7af43aa64ab8baa100527242807';
+  // Pass the key at build time:
+  // flutter run --dart-define=WEATHER_API_KEY=your_key
+  static const String key = String.fromEnvironment('WEATHER_API_KEY');
   final int days = 1;
   final String baseUrl = "https://api.weatherapi.com/v1";
 
