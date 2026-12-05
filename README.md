@@ -14,7 +14,7 @@ A modern weather app built with **Flutter** using **BLoC architecture**, which a
 - 📍 Use device location to get local weather
 - ☀️ Dynamic background UI based on temperature/condition
 - ⚙️ BLoC pattern for clean architecture
-- 🌐 Uses OpenWeatherMap API (or specify the one used)
+- 🌐 Uses the OpenWeatherMap API
 
 ---
 
@@ -24,7 +24,7 @@ A modern weather app built with **Flutter** using **BLoC architecture**, which a
 - BLoC
 - HTTP (API Integration)
 - Geolocator / Location
-- Weather API (e.g. OpenWeatherMap)
+- OpenWeatherMap API
 
 ---
 
@@ -32,4 +32,4 @@ A modern weather app built with **Flutter** using **BLoC architecture**, which a
 
 1. Clone the project:
    ```bash
-   git clone https://github.com/
+   git clone https://github.com/hussienelmorsy/weather_app.git
